@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ordinal Numbers — English & Arabic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green-dark:#022a0e;
+      --green-light:#8fd3a6;
+      --accent:#ffffff;
+      --card-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: var(--green-dark);
+      color: var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+      overflow-x:hidden;
+      position:relative;
+    }
+    .leaf{
+      position:fixed;
+      width:40px;
+      height:40px;
+      background: radial-gradient(circle, #a4d65e 40%, #fff 60%);
+      border-radius:50%;
+      pointer-events:none;
+      opacity:0.9;
+      animation: fall 8s linear infinite;
+      box-shadow:0 0 6px rgba(255,255,255,0.8);
+    }
+    @keyframes fall{
+      0% {transform: translateY(-100px) rotate(0deg);}
+      100% {transform: translateY(100vh) rotate(360deg);}
+    }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px;
+      position:relative;
+      z-index:1;
+    }
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      margin-bottom:22px;
+      position:relative;
+      z-index:2;
+    }
+    .logo img{
+      width:86px;
+      height:86px;
+      border-radius:18px;
+      object-fit:cover;
+      box-shadow:var(--card-shadow);
+    }
+    h1{font-size:28px;margin:0;color:#e0f4e5;z-index:2;position:relative}
+    p.lead{margin:6px 0 0;color:#cde9d6;opacity:0.9;position:relative;z-index:2}
+
+    .card{
+      background: rgba(255,255,255,0.05);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:var(--card-shadow);
+      margin-bottom:20px;
+      backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,0.2);
+      position:relative;
+      overflow:hidden;
+      z-index:2;
+    }
+    .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .search{flex:1;min-width:220px}
+    input[type="search"], button{
+      padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.3);font-size:15px;
+      outline:none;font-family:inherit;background: rgba(255,255,255,0.05);color:white
+    }
+    input[type="search"]:focus{box-shadow:0 4px 18px rgba(72,150,105,0.2)}
+    button.primary{background:linear-gradient(90deg,#2d6b44,#4aa76b);color:white;border:0}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.3);color:white}
+
+    table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;position:relative;z-index:2}
+    thead th{background: rgba(255,255,255,0.15);text-align:left;padding:12px;color:white;position:relative;z-index:2}
+    tbody td{padding:12px;color:white;position:relative;z-index:1}
+    td.arab{font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Segoe UI', sans-serif;direction:rtl;text-align:right;font-size:18px}
+    td.trans{font-weight:600}
+    td.ipa{font-family: 'Courier New', monospace}
+
+    tr:hover td{background: rgba(255,255,255,0.05)}
+
+    .note{font-size:13px;color:#cde9d6;margin-top:8px;position:relative;z-index:2}
+
+    @media (max-width:900px){
+      thead th:nth-child(1), tbody td:nth-child(1){display:none}
+      td.arab{text-align:right}
+    }
+
+    @media print{
+      body{background:white;color:black}
+      .controls, header{display:none}
+      .card{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <script>
+    for(let i=0;i<20;i++){
+      let leaf=document.createElement('div');
+      leaf.className='leaf';
+      leaf.style.left=Math.random()*100+'vw';
+      leaf.style.animationDuration=(5+Math.random()*5)+'s';
+      leaf.style.width=(30+Math.random()*40)+'px';
+      leaf.style.height=(30+Math.random()*40)+'px';
+      document.body.appendChild(leaf);
+    }
+  </script>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="LOGO SDIT 2023.png" alt="Logo Sekolah" />
+      </div>
+      <div>
+        <h1>Ordinal Numbers — English & Arabic</h1>
+        <p class="lead">Materi dasar ordinal numbers dengan skrip Arab maskulin & feminin.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-label="controls">
+      <div class="controls">
+        <input class="search" type="search" id="q" placeholder="Cari: contoh 'first' atau 'الأول'..." oninput="filterTable()"/>
+        <button class="primary" onclick="downloadExcel()">Download Excel</button>
+        <button class="ghost" onclick="window.print()">Cetak / Print</button>
+      </div>
+      <div class="note">Catatan: bentuk Arab disajikan maskulin & feminin, tanpa transliterasi Latin.</div>
+    </section>
+
+    <section class="card" id="tableCard">
+      <div style="overflow:auto">
+        <table id="ordTable" role="table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>English (Ordinal)</th>
+              <th>IPA</th>
+              <th>Arabic (Mask.)</th>
+              <th>Arabic (Fem.)</th>
+              <th>Arti (ID)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="trans">first</td><td class="ipa">/fɜːrst/</td><td class="arab">الأَوَّلُ</td><td class="arab">الأُولى</td><td>pertama</td></tr>
+            <tr><td>2</td><td class="trans">second</td><td class="ipa">/ˈsɛkənd/</td><td class="arab">الثَّانِي</td><td class="arab">الثَّانِيَة</td><td>kedua</td></tr>
+            <tr><td>3</td><td class="trans">third</td><td class="ipa">/θɜːrd/</td><td class="arab">الثَّالِثُ</td><td class="arab">الثَّالِثَة</td><td>ketiga</td></tr>
+            <tr><td>4</td><td class="trans">fourth</td><td class="ipa">/fɔːrθ/</td><td class="arab">الرَّابِعُ</td><td class="arab">الرَّابِعَة</td><td>keempat</td></tr>
+<tr><td>5</td><td class="trans">fifth</td><td class="ipa">/fɪfθ/</td><td class="arab">الخامِسُ</td><td class="arab">الخامِسَة</td><td>kelima</td></tr>
+<tr><td>6</td><td class="trans">sixth</td><td class="ipa">/sɪksθ/</td><td class="arab">السّادِسُ</td><td class="arab">السّادِسَة</td><td>keenam</td></tr>
+<tr><td>7</td><td class="trans">seventh</td><td class="ipa">/ˈsɛvənθ/</td><td class="arab">السّابِعُ</td><td class="arab">السّابِعَة</td><td>ketujuh</td></tr>
+<tr><td>8</td><td class="trans">eighth</td><td class="ipa">/eɪtθ/</td><td class="arab">الثّامِنُ</td><td class="arab">الثّامِنَة</td><td>kedelapan</td></tr>
+<tr><td>9</td><td class="trans">ninth</td><td class="ipa">/naɪnθ/</td><td class="arab">التّاسِعُ</td><td class="arab">التّاسِعَة</td><td>kesembilan</td></tr>
+<tr><td>10</td><td class="trans">tenth</td><td class="ipa">/tɛnθ/</td><td class="arab">العاشِرُ</td><td class="arab">العاشِرَة</td><td>kesepuluh</td></tr>
+<tr><td>11</td><td class="trans">eleventh</td><td class="ipa">/ɪˈlɛvənθ/</td><td class="arab">الحَادِي عَشَرُ</td><td class="arab">الحَادِيَة عَشَرَة</td><td>kesebelas</td></tr>
+<tr><td>12</td><td class="trans">twelfth</td><td class="ipa">/twɛlfθ/</td><td class="arab">الثّانِي عَشَرُ</td><td class="arab">الثّانِيَة عَشَرَة</td><td>keduabelas</td></tr>
+<tr><td>13</td><td class="trans">thirteenth</td><td class="ipa">/ˌθɜːrˈtiːnθ/</td><td class="arab">الثّالِث عَشَرُ</td><td class="arab">الثّالِثَة عَشَرَة</td><td>ketigabelas</td></tr>
+<tr><td>14</td><td class="trans">fourteenth</td><td class="ipa">/ˌfɔːrˈtiːnθ/</td><td class="arab">الرّابِع عَشَرُ</td><td class="arab">الرّابِعَة عَشَرَة</td><td>keempatbelas</td></tr>
+<tr><td>15</td><td class="trans">fifteenth</td><td class="ipa">/ˌfɪfˈtiːnθ/</td><td class="arab">الخامِس عَشَرُ</td><td class="arab">الخامِسَة عَشَرَة</td><td>kelimabelas</td></tr>
+<tr><td>16</td><td class="trans">sixteenth</td><td class="ipa">/ˌsɪksˈtiːnθ/</td><td class="arab">السّادِس عَشَرُ</td><td class="arab">السّادِسَة عَشَرَة</td><td>keenambelas</td></tr>
+<tr><td>17</td><td class="trans">seventeenth</td><td class="ipa">/ˌsɛvənˈtiːnθ/</td><td class="arab">السّابِع عَشَرُ</td><td class="arab">السّابِعَة عَشَرَة</td><td>ketujuhbelas</td></tr>
+<tr><td>18</td><td class="trans">eighteenth</td><td class="ipa">/ˌeɪˈtiːnθ/</td><td class="arab">الثّامِن عَشَرُ</td><td class="arab">الثّامِنَة عَشَرَة</td><td>kedelapanbelas</td></tr>
+<tr><td>19</td><td class="trans">nineteenth</td><td class="ipa">/ˌnaɪnˈtiːnθ/</td><td class="arab">التّاسِع عَشَرُ</td><td class="arab">التّاسِعَة عَشَرَة</td><td>kesembilanbelas</td></tr>
+<tr><td>20</td><td class="trans">twentieth</td><td class="ipa">/ˈtwɛntiəθ/</td><td class="arab">العِشْرُونَ</td><td class="arab">العِشْرُونَة</td><td>keduapuluh</td></tr>
+
+<tr><td>21</td><td class="trans">twenty-first</td><td class="ipa">/ˈtwɛnti fɜːrst/</td><td class="arab">الحَادِي وَ العِشْرُونَ</td><td class="arab">الحَادِيَة وَ العِشْرُونَة</td><td>kedua puluh satu</td></tr>
+<tr><td>22</td><td class="trans">twenty-second</td><td class="ipa">/ˈtwɛnti ˈsɛkənd/</td><td class="arab">الثّانِي وَ العِشْرُونَ</td><td class="arab">الثّانِيَة وَ العِشْرُونَة</td><td>kedua puluh dua</td></tr>
+<tr><td>23</td><td class="trans">twenty-third</td><td class="ipa">/ˈtwɛnti θɜːrd/</td><td class="arab">الثّالِث وَ العِشْرُونَ</td><td class="arab">الثّالِثَة وَ العِشْرُونَة</td><td>kedua puluh tiga</td></tr>
+<tr><td>24</td><td class="trans">twenty-fourth</td><td class="ipa">/ˈtwɛnti fɔːrθ/</td><td class="arab">الرّابِع وَ العِشْرُونَ</td><td class="arab">الرّابِعَة وَ العِشْرُونَة</td><td>kedua puluh empat</td></tr>
+<tr><td>25</td><td class="trans">twenty-fifth</td><td class="ipa">/ˈtwɛnti fɪfθ/</td><td class="arab">الخامِس وَ العِشْرُونَ</td><td class="arab">الخامِسَة وَ العِشْرُونَة</td><td>kedua puluh lima</td></tr>
+<tr><td>26</td><td class="trans">twenty-sixth</td><td class="ipa">/ˈtwɛnti sɪksθ/</td><td class="arab">السّادِس وَ العِشْرُونَ</td><td class="arab">السّادِسَة وَ العِشْرُونَة</td><td>kedua puluh enam</td></tr>
+<tr><td>27</td><td class="trans">twenty-seventh</td><td class="ipa">/ˈtwɛnti ˈsɛvənθ/</td><td class="arab">السّابِع وَ العِشْرُونَ</td><td class="arab">السّابِعَة وَ العِشْرُونَة</td><td>kedua puluh tujuh</td></tr>
+<tr><td>28</td><td class="trans">twenty-eighth</td><td class="ipa">/ˈtwɛnti eɪtθ/</td><td class="arab">الثّامِن وَ العِشْرُونَ</td><td class="arab">الثّامِنَة وَ العِشْرُونَة</td><td>kedua puluh delapan</td></tr>
+<tr><td>29</td><td class="trans">twenty-ninth</td><td class="ipa">/ˈtwɛnti naɪnθ/</td><td class="arab">التّاسِع وَ العِشْرُونَ</td><td class="arab">التّاسِعَة وَ العِشْرُونَة</td><td>kedua puluh sembilan</td></tr>
+<tr><td>30</td><td class="trans">thirtieth</td><td class="ipa">/ˈθɜːrtiəθ/</td><td class="arab">الثّالِثُونَ</td><td class="arab">الثّالِثُونَة</td><td>ketiga puluh</td></tr>
+
+<tr><td>31</td><td class="trans">thirty-first</td><td class="ipa">/ˈθɜːrti fɜːrst/</td><td class="arab">الحَادِي وَ الثّالِثُونَ</td><td class="arab">الحَادِيَة وَ الثّالِثُونَة</td><td>ketiga puluh satu</td></tr>
+<tr><td>32</td><td class="trans">thirty-second</td><td class="ipa">/ˈθɜːrti ˈsɛkənd/</td><td class="arab">الثّانِي وَ الثّالِثُونَ</td><td class="arab">الثّانِيَة وَ الثّالِثُونَة</td><td>ketiga puluh dua</td></tr>
+<tr><td>33</td><td class="trans">thirty-third</td><td class="ipa">/ˈθɜːrti θɜːrd/</td><td class="arab">الثّالِث وَ الثّالِثُونَ</td><td class="arab">الثّالِثَة وَ الثّالِثُونَة</td><td>ketiga puluh tiga</td></tr>
+<tr><td>34</td><td class="trans">thirty-fourth</td><td class="ipa">/ˈθɜːrti fɔːrθ/</td><td class="arab">الرّابِع وَ الثّالِثُونَ</td><td class="arab">الرّابِعَة وَ الثّالِثُونَة</td><td>ketiga puluh empat</td></tr>
+<tr><td>35</td><td class="trans">thirty-fifth</td><td class="ipa">/ˈθɜːrti fɪfθ/</td><td class="arab">الخامِس وَ الثّالِثُونَ</td><td class="arab">الخامِسَة وَ الثّالِثُونَة</td><td>ketiga puluh lima</td></tr>
+<tr><td>36</td><td class="trans">thirty-sixth</td><td class="ipa">/ˈθɜːrti sɪksθ/</td><td class="arab">السّادِس وَ الثّالِثُونَ</td><td class="arab">السّادِسَة وَ الثّالِثُونَة</td><td>ketiga puluh enam</td></tr>
+<tr><td>37</td><td class="trans">thirty-seventh</td><td class="ipa">/ˈθɜːrti ˈsɛvənθ/</td><td class="arab">السّابِع وَ الثّالِثُونَ</td><td class="arab">السّابِعَة وَ الثّالِثُونَة</td><td>ketiga puluh tujuh</td></tr>
+<tr><td>38</td><td class="trans">thirty-eighth</td><td class="ipa">/ˈθɜːrti eɪtθ/</td><td class="arab">الثّامِن وَ الثّالِثُونَ</td><td class="arab">الثّامِنَة وَ الثّالِثُونَة</td><td>ketiga puluh delapan</td></tr>
+<tr><td>39</td><td class="trans">thirty-ninth</td><td class="ipa">/ˈθɜːrti naɪnθ/</td><td class="arab">التّاسِع وَ الثّالِثُونَ</td><td class="arab">التّاسِعَة وَ الثّالِثُونَة</td><td>ketiga puluh sembilan</td></tr>
+<tr><td>40</td><td class="trans">fortieth</td><td class="ipa">/ˈfɔːrtiəθ/</td><td class="arab">الأَرْبَعُونَ</td><td class="arab">الأَرْبَعُونَة</td><td>keempat puluh</td></tr>
+
+<tr><td>41</td><td class="trans">forty-first</td><td class="ipa">/ˈfɔːrti fɜːrst/</td><td class="arab">الحَادِي وَ الأَرْبَعُونَ</td><td class="arab">الحَادِيَة وَ الأَرْبَعُونَة</td><td>keempat puluh satu</td></tr>
+<tr><td>42</td><td class="trans">forty-second</td><td class="ipa">/ˈfɔːrti ˈsɛkənd/</td><td class="arab">الثّانِي وَ الأَرْبَعُونَ</td><td class="arab">الثّانِيَة وَ الأَرْبَعُونَة</td><td>keempat puluh dua</td></tr>
+<tr><td>43</td><td class="trans">forty-third</td><td class="ipa">/ˈfɔːrti θɜːrd/</td><td class="arab">الثّالِث وَ الأَرْبَعُونَ</td><td class="arab">الثّالِثَة وَ الأَرْبَعُونَة</td><td>keempat puluh tiga</td></tr>
+<tr><td>44</td><td class="trans">forty-fourth</td><td class="ipa">/ˈfɔːrti fɔːrθ/</td><td class="arab">الرّابِع وَ الأَرْبَعُونَ</td><td class="arab">الرّابِعَة وَ الأَرْبَعُونَة</td><td>keempat puluh empat</td></tr>
+<tr><td>45</td><td class="trans">forty-fifth</td><td class="ipa">/ˈfɔːrti fɪfθ/</td><td class="arab">الخامِس وَ الأَرْبَعُونَ</td><td class="arab">الخامِسَة وَ الأَرْبَعُونَة</td><td>keempat puluh lima</td></tr>
+<tr><td>46</td><td class="trans">forty-sixth</td><td class="ipa">/ˈfɔːrti sɪksθ/</td><td class="arab">السّادِس وَ الأَرْبَعُونَ</td><td class="arab">السّادِسَة وَ الأَرْبَعُونَة</td><td>keempat puluh enam</td></tr>
+<tr><td>47</td><td class="trans">forty-seventh</td><td class="ipa">/ˈfɔːrti ˈsɛvənθ/</td><td class="arab">السّابِع وَ الأَرْبَعُونَ</td><td class="arab">السّابِعَة وَ الأَرْبَعُونَة</td><td>keempat puluh tujuh</td></tr>
+<tr><td>48</td><td class="trans">forty-eighth</td><td class="ipa">/ˈfɔːrti eɪtθ/</td><td class="arab">الثّامِن وَ الأَرْبَعُونَ</td><td class="arab">الثّامِنَة وَ الأَرْبَعُونَة</td><td>keempat puluh delapan</td></tr>
+<tr><td>49</td><td class="trans">forty-ninth</td><td class="ipa">/ˈfɔːrti naɪnθ/</td><td class="arab">التّاسِع وَ الأَرْبَعُونَ</td><td class="arab">التّاسِعَة وَ الأَرْبَعُونَة</td><td>keempat puluh sembilan</td></tr>
+<tr><td>50</td><td class="trans">fiftieth</td><td class="ipa">/ˈfɪftiəθ/</td><td class="arab">الخَمْسُونَ</td><td class="arab">الخَمْسُونَة</td><td>kelima puluh</td></tr>
+<tr><td>101</td><td class="trans">one hundred first</td><td class="ipa">/wʌn ˈhʌndrəd fɜːrst/</td><td class="arab">الأَوَّلُ مِنَ المِائَةِ وَ وَاحِدٍ</td><td class="arab">الأُولَى مِنَ المِائَةِ وَ وَاحِدَةٍ</td><td>seratus pertama</td></tr>
+<tr><td>102</td><td class="trans">one hundred second</td><td class="ipa">/wʌn ˈhʌndrəd ˈsɛkənd/</td><td class="arab">الثّانِي مِنَ المِائَةِ وَ وَاحِدٍ</td><td class="arab">الثّانِيَة مِنَ المِائَةِ وَ وَاحِدَةٍ</td><td>seratus kedua</td></tr>
+<tr><td>103</td><td class="trans">one hundred third</td><td class="ipa">/wʌn ˈhʌndrəd θɜːrd/</td><td class="arab">الثّالِث مِنَ المِائَةِ وَ وَاحِدٍ</td><td class="arab">الثّالِثَة مِنَ المِائَةِ وَ وَاحِدَةٍ</td><td>seratus ketiga</td></tr>
+<!-- dst sampai 110 -->
+<tr><td>110</td><td class="trans">one hundred tenth</td><td class="ipa">/wʌn ˈhʌndrəd tɛnθ/</td><td class="arab">العاشِر مِنَ المِائَةِ وَ وَاحِدٍ</td><td class="arab">العاشِرَة مِنَ المِائَةِ وَ وَاحِدَةٍ</td><td>seratus kesepuluh</td></tr>
+
+<tr><td>200</td><td class="trans">two hundredth</td><td class="ipa">/tu ˈhʌndrədθ/</td><td class="arab">المِائَتَانِ</td><td class="arab">المِائَتَانِ</td><td>kedua ratus</td></tr>
+
+<tr><td>500</td><td class="trans">five hundredth</td><td class="ipa">/faɪv ˈhʌndrədθ/</td><td class="arab">الخَمْسُمِائَةِ</td><td class="arab">الخَمْسُمِائَةِ</td><td>lima ratus</td></tr>
+
+<tr><td>1000</td><td class="trans">thousandth</td><td class="ipa">/ˈθaʊzəndθ/</td><td class="arab">الأَلْفُ</td><td class="arab">الأَلْفَة</td><td>seribu</td></tr>
+
+<tr><td>10,000</td><td class="trans">ten thousandth</td><td class="ipa">/tɛn ˈθaʊzəndθ/</td><td class="arab">العَشَرَةُ أَلْفًا</td><td class="arab">العَشَرَةُ أَلْفَةً</td><td>sepuluh ribu</td></tr>
+
+<tr><td>100,000</td><td class="trans">hundred thousandth</td><td class="ipa">/ˈhʌndrəd ˈθaʊzəndθ/</td><td class="arab">المِائَةُ أَلْفٍ</td><td class="arab">المِائَةُ أَلْفَةٍ</td><td>seratus ribu</td></tr>
+
+<tr><td>1,000,000</td><td class="trans">millionth</td><td class="ipa">/ˈmɪljənθ/</td><td class="arab">المِلْيُونُ</td><td class="arab">المِلْيُونَة</td><td>satu juta</td></tr>
+
+
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer style="text-align:center;color:#cde9d6;margin-top:18px;position:relative;z-index:2">Made with ❤️ By Operator SDIT TIHAMAH.</footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    function filterTable(){
+      const q = document.getElementById('q').value.toLowerCase().trim();
+      const rows = document.querySelectorAll('#ordTable tbody tr');
+      rows.forEach(r => {
+        const text = r.textContent.toLowerCase();
+        r.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    function downloadExcel(){
+      var wb = XLSX.utils.book_new();
+      var ws = XLSX.utils.table_to_sheet(document.getElementById('ordTable'));
+      XLSX.utils.book_append_sheet(wb, ws, 'Ordinal Numbers');
+      XLSX.writeFile(wb, 'ordinal_numbers.xlsx');
+    }
+  </script>
+</body>
+</html>
